@@ -3,7 +3,7 @@ services:
     image: ghcr.io/umami-software/umami:postgresql-latest
     container_name: analytics-estv
     ports:
-      - "127.0.0.1:3003:3000"
+      - "127.0.0.1:${UMAMI_PORT:-3003}:3000"
     environment:
       DATABASE_URL: ${DATABASE_URL}
       DATABASE_TYPE: ${DATABASE_TYPE:-postgresql}
