@@ -2,8 +2,8 @@ services:
   umami:
     image: ghcr.io/umami-software/umami:postgresql-latest
     container_name: analytics-estv
-    ports:
-      - "127.0.0.1:${UMAMI_PORT:-3003}:3000"
+    expose:
+      - "3000"
     environment:
       DATABASE_URL: ${DATABASE_URL}
       DATABASE_TYPE: ${DATABASE_TYPE:-postgresql}
@@ -11,10 +11,13 @@ services:
     depends_on:
       - db
     restart: always
+    networks:
+      - caddy_net
+      - internal_net
 
   db:
     image: postgres:15-alpine
-    container_name: analytics-estv-db
+    container_name: analytics-db-estv
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -22,6 +25,13 @@ services:
     volumes:
       - umami-db-data:/var/lib/postgresql/data
     restart: always
+    networks:
+      - internal_net
 
 volumes:
   umami-db-data:
+
+networks:
+  caddy_net:
+    external: true
+  internal_net:
